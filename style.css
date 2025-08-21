@@ -1,0 +1,187 @@
+/* ======================================= */
+/* GENERAL STYLING                       */
+/* ======================================= */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #ffebee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    overflow: hidden;
+    margin: 0;
+}
+
+#website-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    position: absolute;
+}
+
+.hidden {
+    opacity: 0;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+h1 {
+    color: #e91e63;
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 90%;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    border: 3px solid #f8bbd0;
+}
+
+.gif-image {
+    max-width: 80%;
+}
+
+.sentiment-text {
+    color: #d81b60;
+}
+
+.next-btn, .action-btn {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    color: white;
+    background-color: #e91e63;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.next-btn:hover, .action-btn:hover {
+    background-color: #d81b60;
+    transform: translateY(-3px);
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 2rem;
+}
+
+.no-btn {
+    position: relative;
+    transition: all 0.5s ease;
+}
+
+/* ======================================= */
+/* ANIMASI HATI                           */
+/* ======================================= */
+.hidden-hearts {
+    display: none;
+}
+
+.active-hearts {
+    display: block;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #e91e63;
+    transform: rotate(-45deg);
+    animation: jatuh 5s linear infinite;
+    opacity: 0;
+}
+
+.heart::before, .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #e91e63;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 10px;
+}
+
+@keyframes jatuh {
+    0% {
+        transform: translateY(-50px) rotate(-45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(-45deg);
+        opacity: 0;
+    }
+}
+
+/* ======================================= */
+/* RESPONSIVE DESIGN                        */
+/* ======================================= */
+@media (max-width: 768px) {
+    .slide {
+        padding: 1.5rem;
+        width: 90%;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+    .next-btn, .action-btn {
+        padding: 0.8rem 1.6rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    p {
+        font-size: 0.9rem;
+    }
+    .heart {
+        width: 15px;
+        height: 15px;
+    }
+    .heart::before, .heart::after {
+        width: 15px;
+        height: 15px;
+    }
+    .button-group {
+        flex-direction: column;
+        align-items: center;
+    }
+}
